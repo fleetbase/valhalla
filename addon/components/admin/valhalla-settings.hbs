@@ -1,23 +1,12 @@
-{{! In System admin (Maps and routing, with @inSection): a section of rows like Fleet-Ops' routing sections; elsewhere the panel. }}
+{{! In System admin (Maps and routing, with @inSection): a section of rows like Fleet-Ops' routing sections, saved from the page's settings bar; elsewhere the panel. }}
 {{#if @inSection}}
-    <Settings::Section
-        @title="Valhalla"
-        @badge="Valhalla"
-        @tip="The default Valhalla routing service for every organization. Organizations can point at their own from their routing settings."
-        data-test-valhalla-admin
-    >
-        <:actions>
-            <Button
-                @type="primary"
-                @size="xs"
-                @icon="check"
-                @text="Save"
-                @onClick={{perform this.saveValhallaSettings}}
-                @isLoading={{this.saveValhallaSettings.isRunning}}
-                data-test-valhalla-save
-            />
-        </:actions>
-        <:default>
+    <Settings::Draft @onSave={{perform this.saveValhallaSettings}} @onDiscard={{perform this.loadValhallaSettings}}>
+        <Settings::Section
+            @title="Valhalla"
+            @badge="Valhalla"
+            @tip="The default Valhalla routing service for every organization. Organizations can point at their own from their routing settings."
+            data-test-valhalla-admin
+        >
             {{#if this.hosted.hosted}}
                 <Settings::Row @label="Fleetbase Hosted Valhalla" @sub={{or this.hostedNotice "Plan and today's routes on this key"}} data-test-hosted-routing>
                     {{#if this.hostedSummary}}
@@ -79,8 +68,8 @@
                     <Toggle @isToggled={{this.clearApiKey}} @onToggle={{fn (mut this.clearApiKey)}} aria-label="Remove the saved Valhalla key" data-test-valhalla-clear-key />
                 </Settings::Row>
             {{/if}}
-        </:default>
-    </Settings::Section>
+        </Settings::Section>
+    </Settings::Draft>
 {{else}}
     <ContentPanel @title="Configure Valhalla" @open={{true}} @wrapperClass="bordered-classic">
         {{#if this.hosted.hosted}}
