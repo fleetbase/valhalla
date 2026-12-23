@@ -1,12 +1,32 @@
-> v0.1.0 ~ "Laravel 12 and core-api 2.0"
+> v0.2.0 ~ "Valhalla in System admin, loaded on first use"
+
+# v0.2.0 — Valhalla in System admin, loaded on first use
 
 ---
-## Highlights
+## New
 
-- **Laravel 12.** The server package now runs on Laravel 12 with Carbon 3 and requires `fleetbase/core-api` ^2.0. It installs into the Laravel 12 Fleetbase API (fleetbase/fleetbase v0.8.0); Laravel 10 installs stay on the v0.0.5 line.
-- **No security advisory exceptions.** `composer audit` reports no advisories on the Laravel 12 dependency set, so the Composer advisory workarounds are gone.
+- **Valhalla settings in System admin › Maps and routing:** the host and API key are settings rows with one-line descriptions (the full help as tips), removing a saved key is a toggle under it, and the section saves from its header. Elsewhere the settings panel looks as before.
+- In System admin the settings are saved from the page's settings bar.
+
+---
+## Faster
+
+- Valhalla is listed as a routing and optimization engine as soon as Fleet-Ops loads, but its own code downloads only the first time it routes, optimizes or draws a route on the map — no longer on every home and Fleet-Ops page. With a Fleet-Ops that cannot register engines lazily it still loads up front.
+
+---
+## Fixed
+
+- **Every waypoint is a stop:** a route through several waypoints comes back with a leg, distance and time for each stop, instead of passing through the middle ones as one leg.
 
 ---
 ## Upgrading
 
-- **Requires fleetbase/core-api v2.0.0** (Laravel 12, PHP 8.2 or later). Upgrade the API to fleetbase/fleetbase v0.8.0 first, then this extension.
+- Requires **Fleetbase console v0.10.0** or later: `@fleetbase/ember-core` and `@fleetbase/ember-ui` **^0.5.0**, and **fleetbase/core-api ^2.1.0** for System admin.
+- The server's CI now runs on **PHP 8.4**, as core-api 2.0.14 and later need it.
+- No migrations and no configuration changes.
+
+---
+## Need help?
+- [GitHub Discussions](https://github.com/fleetbase/fleetbase/discussions)
+- [Discord](https://discord.gg/HnTqQ6zAVn)
+---

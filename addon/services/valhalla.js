@@ -8,11 +8,8 @@ export default class ValhallaService extends RouteOptimizationInterfaceService {
 
     async computeRoute(waypoints = [], options = {}) {
         const locations = (isArray(waypoints) ? waypoints : [])
-            .map(([lat, lng], index, arr) => ({
-                lat: Number(lat),
-                lon: Number(lng),
-                type: index === 0 || index === arr.length - 1 ? 'break' : 'through',
-            }))
+            // Every waypoint is a stop, so each gets a leg of its own with its distance and time.
+            .map(([lat, lng]) => ({ lat: Number(lat), lon: Number(lng), type: 'break' }))
             .filter((location) => Number.isFinite(location.lat) && Number.isFinite(location.lon));
 
         if (locations.length < 2) {
